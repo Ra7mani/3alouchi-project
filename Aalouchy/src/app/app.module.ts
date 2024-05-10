@@ -9,9 +9,7 @@ import { FooterComponent } from './component/footer/footer.component';
 import { LayoutComponent } from './component/layout/layout.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
-import { SignupComponent } from './component/signup/signup.component';
-import { TopbarComponent } from './component/topbar/topbar.component';
-import { LoginComponent } from './component/login/login.component';
+
 import { CartComponent } from './component/cart/cart.component';
 
 
@@ -22,9 +20,7 @@ import { CartComponent } from './component/cart/cart.component';
     HeaderComponent,
     FooterComponent,
     LayoutComponent,
-    SignupComponent,
-    TopbarComponent,
-    LoginComponent,
+    
     CartComponent,
     
   ],
