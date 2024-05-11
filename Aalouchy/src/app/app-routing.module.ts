@@ -23,6 +23,7 @@ const routes: Routes = [
       { path: 'shop', component: ShopComponent},
       { path: 'tastimonial', component: TastimonialComponent},
       { path: 'checkout', component: CheckoutComponent},
+      { path: '**', pathMatch: 'full', component: PagenotfoundComponent }, 
 
       
 
