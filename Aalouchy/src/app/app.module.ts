@@ -11,6 +11,12 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 
 import { CartComponent } from './component/cart/cart.component';
+import { ContactComponent } from './component/contact/contact.component';
+import { ShopdetailsComponent } from './component/shopdetails/shopdetails.component';
+import { ShopComponent } from './component/shop/shop.component';
+import { TastimonialComponent } from './component/tastimonial/tastimonial.component';
+import { PagenotfoundComponent } from './component/pagenotfound/pagenotfound.component';
+import { CheckoutComponent } from './component/checkout/checkout.component';
 
 
 @NgModule({
@@ -22,6 +28,12 @@ import { CartComponent } from './component/cart/cart.component';
     LayoutComponent,
     
     CartComponent,
+          ContactComponent,
+          ShopdetailsComponent,
+          ShopComponent,
+          TastimonialComponent,
+          PagenotfoundComponent,
+          CheckoutComponent,
     
   ],
   imports: [

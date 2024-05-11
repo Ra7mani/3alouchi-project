@@ -2,6 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Product } from '../model/product';
 import { Observable } from 'rxjs/internal/Observable';
+import { map, tap } from 'rxjs';
+
 
 @Injectable({
   providedIn: 'root'
@@ -15,8 +17,11 @@ export class ProductServiceService {
   }
   
   public findAll(): Observable<Product[]> {
-    return this.http.get<Product[]>(this.productUrl);
+    return this.http.get<any>(this.productUrl+"/getall").pipe(
+      map(response => response.data) // Extract data array from response
+    );
   }
+  
   public findById(id: number): Observable<Product> {
     const url = `${this.productUrl}/${id}`;
     return this.http.get<Product>(url);
