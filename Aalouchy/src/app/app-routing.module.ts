@@ -9,6 +9,8 @@ import { ShopComponent } from './component/shop/shop.component';
 import { TastimonialComponent } from './component/tastimonial/tastimonial.component';
 import { PagenotfoundComponent } from './component/pagenotfound/pagenotfound.component';
 import { CheckoutComponent } from './component/checkout/checkout.component';
+import { SigninComponent } from './component/signin/signin.component';
+import { SignupComponent } from './component/signup/signup.component';
 
 const routes: Routes = [
   {
@@ -23,6 +25,12 @@ const routes: Routes = [
       { path: 'shop', component: ShopComponent},
       { path: 'tastimonial', component: TastimonialComponent},
       { path: 'checkout', component: CheckoutComponent},
+      { path: 'signin', component: SigninComponent},
+      { path: 'signup', component: SignupComponent},
+
+
+     
+
       { path: '**', pathMatch: 'full', component: PagenotfoundComponent }, 
 
       

@@ -1,0 +1,88 @@
+<main class="main-content mt-0">
+  <section>
+    <div class=" min-vh-100">
+      <div class="container">
+        <div class="row">
+          <div class="col col-lg-5 col-md-7 d-flex flex-column mx-lg-0 mx-auto">
+            <div class="card card-plain" style="margin-top: 180px; margin-left: 50px; border: #fbfbfb; ">
+              <div class="card-header pb-0 text-start bg-white" style="border: #fbfbfb;">
+                <h3 class="font-weight-bolder  text-gradient" style="color: #81C408;">Create your
+                  account</h3>
+              </div>
+              <div class="card-body">
+                <form [formGroup]="registrationForm"  >
+                  <div class="row">
+                   
+                      
+                    <div class="col-12">
+                      <label for="name" class="form-label"></label>
+                      <input type="text" name="username" class="form-control" id="name" formControlName="username" placeholder="Username" required>
+                          <div *ngIf="nameControls?.hasError('required') && nameControls?.touched" class="error-msg" style="color: red; font-size: small;">Username is required</div>
+                      </div>
+                    
+
+                     
+
+                  <div class="mb-3">
+                    <label for="email" class="form-label"></label>
+                                        <input type="email" name="email" class="form-control" formControlName="email" id="email" placeholder="Email" required>
+                                        <div *ngIf="emailControls?.hasError('required') && emailControls?.touched" class="error-msg" style="color: red;font-size: small;">Email is required</div>
+                                        <div *ngIf="emailControls?.hasError('email') && emailControls?.touched" class="error-msg" style="color: red; font-size: small;">Please enter a valid Email address!</div>
+                  </div>
+
+                   <div class="mb-3">
+                    <input type="text" class="form-control form-control" placeholder="Address" aria-label="adress" formControlName="adress">
+                    <div *ngIf="addressControls?.hasError('required') && addressControls?.touched" class="error-msg" style="color: red; font-size: small;">Address is required</div>
+                  </div> 
+
+                   <div class="mb-3">
+                    <input type="date" class="form-control form-control" placeholder="Date of birth" aria-label="age" formControlName="age">
+                    <div *ngIf="ageControls?.hasError('required') && ageControls?.touched" class="error-msg" style="color: red; font-size: small;">Date of birth is required</div>
+                  </div> 
+
+                  </div>
+                  
+                   <div class="mb-3">
+                    <input type="password" class="form-control form-control" placeholder="Password" aria-label="Password" name="password" formControlName="password">
+                    <div *ngIf="passwordControls?.hasError('required') && passwordControls?.touched" class="error-msg" style="color: red;font-size: small;">Password must be at least 8 characters long and contain at least one
+                      uppercase letter, one lowercase letter, and one number</div>
+                  </div>
+
+                   <div class="mb-3">
+                    <input type="password" class="form-control form-control" name="confirmPassword" placeholder="Confirm Password" aria-label="Confirm Password" formControlName="passwordconfirm">
+                    <div *ngIf="passwordconfirmControls?.hasError('required') && passwordconfirmControls?.touched" class="error-msg" style="color: red; font-size: small;">Please enter your password again</div>
+                    <div *ngIf="registrationForm?.hasError('mismatch') && passwordconfirmControls?.touched" class="error-msg mt-2" style="color: red; font-size: small;" >Password do not match</div>
+                  </div> 
+
+                  <div class="mb-3">
+                    <input type="text" class="form-control form-control" placeholder="Upload your url image" aria-label="image" formControlName="image">
+                  </div> 
+
+                  <div class="text-center">
+                    <button type="submit" class="btn bg-gradient-info w-100 mt-4 mb-0"
+                      style="background-color: #81C408; color: white;" (click)="signup()">Sign Up</button>
+                  </div>
+                </form>
+              </div>
+              <div class="card-footer text-center pt-0 px-lg-2 px-1 bg-white" style="border: #fbfbfb;">
+                <p class="mb-4 text-sm mx-auto">
+                  Already have an account?
+                  <a href="javascript:;" [routerLink]="['/home/signin']" class=" text-gradient font-weight-bold"
+                    style="color: #81C408;">Sign In</a>
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 d-lg-flex d-none h-100 my-auto pe-0 position-absolute top-0 end-0 text-center justify-content-center flex-column">
+            <div class="position-relative bg-gradient-primary h-100 m-3 px-7 border-radius-lg d-flex flex-column justify-content-center overflow-hidden" style="background-image: url('/assets/img/signup.jpg'); margin-top: 200px;
+            background-size: cover; border-radius: 40px; " >
+              <span class="mask bg-gradient-primary opacity-6"></span>
+              <!-- <h4 class="mt-5 text-white font-weight-bolder position-relative">"Health is wealth"</h4>
+              <p class="text-white position-relative">Take care of your body. It's the only place you have to live.</p> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
