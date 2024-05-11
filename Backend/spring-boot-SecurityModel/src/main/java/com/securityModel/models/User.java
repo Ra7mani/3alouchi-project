@@ -1,5 +1,6 @@
 package com.securityModel.models;
 
+import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -33,7 +34,7 @@ public class User {
 	@Size(max = 120)
 	private String password;
 	private String image;
-	private Long age;
+	private Date age;
 	private String adress;
 
 	private  boolean confirm=false;
@@ -63,11 +64,11 @@ public class User {
 		this.image = image;
 	}
 
-	public Long getAge() {
+	public Date getAge() {
 		return age;
 	}
 
-	public void setAge(Long age) {
+	public void setAge(Date age) {
 		this.age = age;
 	}
 
@@ -92,6 +93,15 @@ public class User {
 		this.username = username;
 		this.email = email;
 		this.password = password;
+	}
+
+	public User(String username, String email, String password, String image, Date age, String adress) {
+		this.username = username;
+		this.email = email;
+		this.password = password;
+		this.image = image;
+		this.age = age;
+		this.adress = adress;
 	}
 
 	public Long getId() {
@@ -133,4 +143,6 @@ public class User {
 	public void setRoles(Set<Role> roles) {
 		this.roles = roles;
 	}
+
+
 }

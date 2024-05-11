@@ -1,5 +1,6 @@
 package com.securityModel.payload.request;
 
+import java.util.Date;
 import java.util.Set;
 
 import jakarta.validation.constraints.*;
@@ -16,8 +17,8 @@ public class SignupRequest {
     
     private Set<String> role;
     private String adress;
-    private String city;
-    private String matricule;
+    private String image;
+    private Date age;
     private String service;
     private String company;
 
@@ -38,12 +39,21 @@ public class SignupRequest {
         this.company = company;
     }
 
-    public String getMatricule() {
-        return matricule;
+
+    public String getImage() {
+        return image;
     }
 
-    public void setMatricule(String matricule) {
-        this.matricule = matricule;
+    public void setImage(String image) {
+        this.image = image;
+    }
+
+    public Date getAge() {
+        return age;
+    }
+
+    public void setAge(Date age) {
+        this.age = age;
     }
 
     public String getAdress() {
@@ -54,13 +64,7 @@ public class SignupRequest {
         this.adress = adress;
     }
 
-    public String getCity() {
-        return city;
-    }
 
-    public void setCity(String city) {
-        this.city = city;
-    }
 
     @NotBlank
     @Size(min = 6, max = 40)

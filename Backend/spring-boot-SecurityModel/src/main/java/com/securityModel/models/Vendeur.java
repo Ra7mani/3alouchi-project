@@ -4,7 +4,7 @@ import jakarta.persistence.Entity;
 
 @Entity
 
-public class Vendeur extends Acheteur{
+public class Vendeur extends User{
     private String matricule;
     private String specialite;
 
