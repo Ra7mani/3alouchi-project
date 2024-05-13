@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Subcategory } from '../model/subcategory';
 import { Observable, map } from 'rxjs';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -18,7 +19,9 @@ export class SubcategoryServiceService {
       map(response => response.data) // Extract data array from response
     );
   }
-
+  getall(){
+    return this.http.get(`${environment.url}/subcategory/getall`)
+  }
   public findById(id: number): Observable<Subcategory> {
     const url = `${this.subcategoryUrl}/${id}`;
     return this.http.get<Subcategory>(url);

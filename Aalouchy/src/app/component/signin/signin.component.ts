@@ -1,4 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { AcheteurService } from 'src/app/services/acheteur.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-signin',
@@ -6,10 +10,58 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./signin.component.css']
 })
 export class SigninComponent implements OnInit {
+  registrationForm!: FormGroup;
 
-  constructor() { }
+  constructor(private clientservice:AcheteurService, private fb: FormBuilder, private router:Router
+  ) { }
 
   ngOnInit(): void {
+    this.registrationForm = this.fb.group({
+      username: ['', [Validators.required]],
+      password: ['', [Validators.required]],
+      
+    }
+    );
+  }
+  get nameControls() {
+    return this.registrationForm.get('username');
+    
+  }
+ 
+  
+  get passwordControls() {
+    return this.registrationForm.get('password');
+    
   }
 
+  login() {
+    if (this.registrationForm.valid) {
+      const formData = this.registrationForm.value;
+      console.log("date", formData);
+  
+      this.clientservice.login(formData).subscribe(
+        response => {
+          Swal.fire({
+            title: "Login Successfully !",
+            text: "Your are now connected.",
+            icon: "success"
+          });
+          console.log('Login successful:', response);
+          localStorage.setItem('userconnect', JSON.stringify(response));
+          localStorage.setItem('token', response.accessToken);
+          localStorage.setItem('refreshtoken', response.refreshToken);
+          localStorage.setItem('state', '0'); 
+          
+        
+          this.registrationForm.reset();
+        },
+        error => {
+          console.error('Login failed:', error);
+        }
+      );
+    } else {
+      this.registrationForm.markAllAsTouched();
+    }
+  }
+  
 }

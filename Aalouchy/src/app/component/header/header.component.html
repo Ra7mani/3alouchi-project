@@ -1,5 +1,5 @@
     <!-- Navbar start -->
-    <div class="container-fluid fixed-top  blur blur-rounded  "  style="border-radius: 80px; margin-top: 20px;">
+    <div class="container-fluid fixed-top  blur blur-rounded  "  style="border-radius: 80px; margin-top: 10px;">
         <div class="container topbar bg-primary d-none d-lg-block">
             <div class="d-flex justify-content-between">
                 <div class="top-info ps-2">
@@ -33,6 +33,9 @@
                             </div>
                         </div>
                         <a [routerLink]="['/home/contact']" class="nav-item nav-link">Contact</a>
+                        <a  class="nav-item nav-link" type="submit" *ngIf="verif();" (click)="logOut()">Log out</a>
+
+
                     </div>
                     <div class="d-flex m-3 me-0">
                         <button class="btn-search btn border border-secondary btn-md-square rounded-circle bg-white me-4" data-bs-toggle="modal" data-bs-target="#searchModal"><i class="fas fa-search text-primary"></i></button>

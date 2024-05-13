@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Product } from '../model/product';
 import { Observable } from 'rxjs/internal/Observable';
 import { map, tap } from 'rxjs';
+import { environment } from 'src/environments/environment';
 
 
 @Injectable({
@@ -21,7 +22,9 @@ export class ProductServiceService {
       map(response => response.data) // Extract data array from response
     );
   }
-  
+  getall(){
+    return this.http.get(`${environment.url}/product/getall`)
+  }
   public findById(id: number): Observable<Product> {
     const url = `${this.productUrl}/${id}`;
     return this.http.get<Product>(url);
