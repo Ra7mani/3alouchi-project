@@ -1,0 +1,32 @@
+<div class="container-fluid pt-4 px-4">
+    <div class="bg-secondary rounded h-50 p-4">
+        <h6 class="mb-4">Add new Sheep</h6>
+        <form (ngSubmit)="onSubmit()" name="addsheep">
+            <div class="row mb-3">
+                <label for="inputname" class="col-sm-2 col-form-label">Name</label>
+                <div class="col-sm-10">
+                    <input type="text" name="inputname" [(ngModel)]="product.name" class="form-control" id="inputEmail3">
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label for="inputdescription" class="col-sm-2 col-form-label">Description</label>
+                <div class="col-sm-10">
+                    <input type="text" name="inputdescription" [(ngModel)]="product.description" class="form-control" id="inputPassword3">
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label for="inputprice" class="col-sm-2 col-form-label">Price</label>
+                <div class="col-sm-10">
+                    <input type="text" name="inputprice" [(ngModel)]="product.price" class="form-control" id="inputPassword3">
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label for="inputimage" class="col-sm-2 col-form-label">Image Url</label>
+                <div class="col-sm-10">
+                    <input type="text" name="inputimage" [(ngModel)]="product.image" class="form-control" id="inputPassword3">
+                </div>
+            </div>
+            <button type="submit"  class="btn btn-primary">Add</button>
+        </form>
+    </div>
+</div>

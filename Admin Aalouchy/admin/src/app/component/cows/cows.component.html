@@ -1,0 +1,32 @@
+<div class="container-fluid pt-4 px-4">
+    <div class="bg-secondary text-center rounded p-4">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h6 class="mb-0">Our Cows</h6>
+            <a [routerLink]="['/home/addCow']">Add New Cow</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table text-start align-middle table-bordered table-hover mb-0">
+                <thead>
+                    <tr class="text-white">
+                        <th scope="col">#id</th>
+                        <th scope="col">name</th>
+                        <th scope="col">description</th>
+                        <th scope="col">price</th>
+                        <th scope="col">image</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let c of cowsProducts">
+                        <td>{{c.id}}</td>
+                        <td>{{c.name}}</td>
+                        <td>{{c.description}}</td>
+                        <td>{{c.price}} TND</td>
+                        <td>{{c.image}}</td>
+                        <td><a class="btn btn-sm btn-primary" href="#">Delete</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
