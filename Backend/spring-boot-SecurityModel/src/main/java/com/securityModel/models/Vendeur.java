@@ -23,4 +23,7 @@ public class Vendeur extends User{
     public void setSpecialite(String specialite) {
         this.specialite = specialite;
     }
+
+    public Vendeur() {
+    }
 }
