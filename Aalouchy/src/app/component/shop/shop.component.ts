@@ -21,6 +21,7 @@ export class ShopComponent implements OnInit {
   ngOnInit(): void {
     this.getallcategories();
     this.getallproducts();
+    //localStorage.clear();
   }
   
   getallcategories() {
@@ -42,7 +43,6 @@ export class ShopComponent implements OnInit {
         
         if (!this.displayedSubcategories.has(subcategoryTitle)) {
           this.displayedSubcategories.add(subcategoryTitle);
-
           console.log("Subcategory: ", this.displayedSubcategories);
         }
       }
@@ -55,10 +55,39 @@ export class ShopComponent implements OnInit {
 
       const uniqueSubcategoryTitles = new Set();
 
-
-
-
       console.log("Product count by category: ", this.productCountByCategory);
     });
   }
+
+  addToCart(product: any): void {
+    // Récupérer le panier du localStorage
+    const cartString = localStorage.getItem('cart');
+    let cart: any[] = [];
+    
+    // Vérifier si le panier existe dans le localStorage
+    if (cartString) {
+        cart = JSON.parse(cartString);
+    }
+
+    // Ajouter le produit au panier
+    cart.push(product);
+    
+    // Mettre à jour le panier dans le localStorage
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+isProductAddedToCart(product: any): boolean {
+    // Récupérer le panier du localStorage
+    const cartString = localStorage.getItem('cart');
+
+    // Vérifier si le panier existe dans le localStorage
+    if (cartString) {
+        const cart = JSON.parse(cartString);
+        // Vérifier si le produit est déjà dans le panier
+        return cart.some((item: any) => item.id === product.id);
+    }
+
+    return false;
+}
+
 }

@@ -23,15 +23,7 @@
                     <div class="navbar-nav mx-auto">
                         <a [routerLink]="['/home']" class="nav-item nav-link active">Home</a>
                         <a [routerLink]="['/home/shop']" class="nav-item nav-link">Shop</a>
-                        <a [routerLink]="['/home/shopdetails']" class="nav-item nav-link">Shop Detail</a>
-                        <div class="nav-item dropdown">
-                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
-                            <div class="dropdown-menu m-0 bg-secondary rounded-0">
-                                <a [routerLink]="['/home/cart']" class="dropdown-item">Cart</a>
-                                <a [routerLink]="['/home/checkout']" class="dropdown-item">Checkout</a>
-                                <a [routerLink]="['/home/tastimonial']" class="dropdown-item">Testimonial</a>
-                            </div>
-                        </div>
+                        <a [routerLink]="['/home/tastimonial']" class="nav-item nav-link">Testimonial</a>
                         <a [routerLink]="['/home/contact']" class="nav-item nav-link">Contact</a>
                         <a  class="nav-item nav-link" type="submit" *ngIf="verif();" (click)="logOut()">Log out</a>
 
@@ -39,13 +31,28 @@
                     </div>
                     <div class="d-flex m-3 me-0">
                         <button class="btn-search btn border border-secondary btn-md-square rounded-circle bg-white me-4" data-bs-toggle="modal" data-bs-target="#searchModal"><i class="fas fa-search text-primary"></i></button>
-                        <a href="#" class="position-relative me-4 my-auto">
+                        <a *ngIf="verif(); else notLoggedIn" [routerLink]="['/home/cart']" class="position-relative me-4 my-auto">
                             <i class="fa fa-shopping-bag fa-2x"></i>
-                            <span class="position-absolute bg-secondary rounded-circle d-flex align-items-center justify-content-center text-dark px-1" style="top: -5px; left: 15px; height: 20px; min-width: 20px;">3</span>
+                            <!-- Display the badge with the number of items in the cart -->
+                              <span *ngIf="getCartItemsCount() > 0" class="position-absolute bg-secondary rounded-circle d-flex align-items-center justify-content-center text-dark px-1" style="top: -5px; left: 15px; height: 20px; min-width: 20px;">{{ getCartItemsCount() }}</span>  
+
                         </a>
-                        <a [routerLink]="['/home/signin']" class="my-auto">
-                            <i class="fas fa-user fa-2x"></i>
+                        <ng-template #notLoggedIn>
+                            <a  [routerLink]="['/home/signin']" class="position-relative me-4 my-auto">
+                            <i class="fa fa-shopping-bag fa-2x"></i></a>
+                        </ng-template>
+
+                        <a *ngIf="verif(); else loggedIn" >
+                            
                         </a>
+                        <ng-template #loggedIn>
+                            <a [routerLink]="['/home/signin']" class="my-auto">
+                                <i class="fas fa-user fa-2x"></i>
+                            </a>
+
+
+                        </ng-template>
+
                     </div>
                 </div>
             </nav>

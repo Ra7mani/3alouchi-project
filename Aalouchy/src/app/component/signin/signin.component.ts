@@ -54,6 +54,7 @@ export class SigninComponent implements OnInit {
           
         
           this.registrationForm.reset();
+          this.router.navigate(['/home/cart']);
         },
         error => {
           console.error('Login failed:', error);

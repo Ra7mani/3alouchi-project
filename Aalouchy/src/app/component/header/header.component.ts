@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AcheteurService } from 'src/app/services/acheteur.service';
 import Swal from 'sweetalert2';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-header',
@@ -9,11 +10,15 @@ import Swal from 'sweetalert2';
 })
 export class HeaderComponent implements OnInit {
   user: any;
+  cartItemsCount: number = 0; 
+
   constructor(private serviceclient: AcheteurService,
+              private router: Router
     
   ) { }
 
   ngOnInit(): void {
+this.getCartItemsCount();
   }
   verif() {
     return localStorage.getItem('state') === '0';
@@ -37,12 +42,25 @@ export class HeaderComponent implements OnInit {
           this.serviceclient.logout(this.user.refreshToken);
           console.log('Log out successful');
           localStorage.clear();
+          this.router.navigate(['/home']);
         } else if (result.isDismissed) {
           Swal.fire("Log out canceled", "", "info");
         }
       });
     }
   }
+  getCartItemsCount(): number {
+    const cartString = localStorage.getItem('cart');
+    let itemCount = 0;
+    if (cartString) {
+        const cart = JSON.parse(cartString);
+        itemCount = cart.length;
+    }
+    console.log("Nombre d'articles dans le panier :", itemCount);
+    return itemCount;
+}
+
+
   
   
 }

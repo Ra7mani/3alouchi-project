@@ -34,7 +34,7 @@
                                             <ul class="list-unstyled fruite-categorie">
                                                 <li *ngFor="let subcategory of displayedSubcategories">
                                                     <div class="d-flex justify-content-between fruite-name">
-                                                        <a href="#"><i class="fas fa-apple-alt me-2"></i>{{ subcategory }}</a>
+                                                        <a href="#"><i class='fas fa-paw'></i>&nbsp;&nbsp;{{ subcategory }}</a>
                                                         <span>{{ productCountByCategory[subcategory] || 0 }}</span>
                                                     </div>
                                                 </li>
@@ -75,8 +75,19 @@
                                                 <p>{{x.description}}</p>
                                                 <div class="d-flex justify-content-between flex-lg-wrap">
                                                     <p class="text-dark fs-5 fw-bold mb-0">${{x.price}}</p>
-                                                    <a href="#" class="btn border border-secondary rounded-pill px-3 text-primary"><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a>
+                                                    <button *ngIf="!isProductAddedToCart(x)" class="btn border border-secondary rounded-pill px-3 text-primary"
+                                                    (click)="addToCart(x)">
+                                                <i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart
+                                            </button>
+                                    
+                                            <!-- Bouton de validation vert -->
+                                            <button *ngIf="isProductAddedToCart(x)" class="btn btn-success rounded-pill px-3">
+                                                <i class="fa fa-check-circle me-2"></i> Added to cart
+                                            </button>
+                                                    
                                                 </div>
+                                                
+                                                
                                             </div>
                                         </div>
                                     </div>
