@@ -15,12 +15,14 @@ import { SheepsComponent } from './component/sheeps/sheeps.component';
 import { GoatsComponent } from './component/goats/goats.component';
 import { CowsComponent } from './component/cows/cows.component';
 import { AddSheepComponent } from './component/add-sheep/add-sheep.component';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AddGoatComponent } from './component/add-goat/add-goat.component';
 import { AddCowComponent } from './component/add-cow/add-cow.component';
 import { PagenotfoundComponent } from './component/pagenotfound/pagenotfound.component';
 import { OrdersComponent } from './component/orders/orders.component';
-
+import { SigninComponent } from './component/signin/signin.component';
+import { RouterModule } from '@angular/router';
+import { AuthGuard } from './auth.guard';
 @NgModule({
   declarations: [
     AppComponent,
@@ -38,15 +40,18 @@ import { OrdersComponent } from './component/orders/orders.component';
     AddGoatComponent,
     AddCowComponent,
     PagenotfoundComponent,
-    OrdersComponent
+    OrdersComponent,
+    SigninComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     HttpClientModule,
-    FormsModule
+    FormsModule,
+    RouterModule,
+    ReactiveFormsModule
   ],
-  providers: [],
+  providers: [AuthGuard ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

@@ -11,11 +11,15 @@ import { AddCowComponent } from './component/add-cow/add-cow.component';
 import { AddGoatComponent } from './component/add-goat/add-goat.component';
 import { GoatsComponent } from './component/goats/goats.component';
 import { PagenotfoundComponent } from './component/pagenotfound/pagenotfound.component';
+import { SigninComponent } from './component/signin/signin.component';
+import { AuthGuard } from './auth.guard';
 
 const routes: Routes = [
   {
     path: 'home',
+    canActivate:[AuthGuard],
     component: HomeComponent,
+
     children: [
       { path: '', component: LayoutComponent },
       { path: 'sellers', component: SellersComponent },
@@ -26,21 +30,12 @@ const routes: Routes = [
       { path: 'addSheep', component: AddSheepComponent},
       { path: 'addCow', component: AddCowComponent},
       { path: 'addGoat', component: AddGoatComponent},
-      
 
-    
-
-
-
-
-
-      
-
-      
     ],
   }, { path: '', redirectTo: '/home', pathMatch: 'full' }, 
-  { path: '**', pathMatch: 'full',  
-        component: PagenotfoundComponent }, 
+//  { path: '**', pathMatch: 'full',  component: PagenotfoundComponent },   
+          { path: 'signin', component: SigninComponent},
+
       
       
 

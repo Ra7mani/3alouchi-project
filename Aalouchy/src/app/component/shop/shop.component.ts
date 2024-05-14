@@ -60,30 +60,23 @@ export class ShopComponent implements OnInit {
   }
 
   addToCart(product: any): void {
-    // Récupérer le panier du localStorage
     const cartString = localStorage.getItem('cart');
     let cart: any[] = [];
     
-    // Vérifier si le panier existe dans le localStorage
     if (cartString) {
         cart = JSON.parse(cartString);
     }
 
-    // Ajouter le produit au panier
     cart.push(product);
     
-    // Mettre à jour le panier dans le localStorage
     localStorage.setItem('cart', JSON.stringify(cart));
 }
 
 isProductAddedToCart(product: any): boolean {
-    // Récupérer le panier du localStorage
     const cartString = localStorage.getItem('cart');
 
-    // Vérifier si le panier existe dans le localStorage
     if (cartString) {
         const cart = JSON.parse(cartString);
-        // Vérifier si le produit est déjà dans le panier
         return cart.some((item: any) => item.id === product.id);
     }
 
