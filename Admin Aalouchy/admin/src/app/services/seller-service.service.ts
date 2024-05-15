@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
 import { map } from 'rxjs';
 import { Seller } from '../models/seller';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -34,9 +35,12 @@ export class SellerServiceService {
     return this.http.put<Seller>(url, product);
   }
 
-  public delete(id: number): Observable<void> {
+  public deletee(id: number): Observable<void> {
     const url = `${this.SellerUrl}/${id}`;
     return this.http.delete<void>(url);
+  }
+  delete(id:any){
+    return this.http.delete(`${environment.url}/vendeur/delete/${id}`)
   }
 
 }

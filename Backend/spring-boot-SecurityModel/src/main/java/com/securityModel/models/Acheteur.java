@@ -1,5 +1,6 @@
 package com.securityModel.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToMany;
@@ -12,7 +13,7 @@ import java.util.List;
 public class Acheteur extends User{
     @OneToMany(mappedBy = "acheteur" , cascade = CascadeType.ALL)
     private List<Order> orderList;
-
+    @JsonIgnore
     public List<Order> getOrderList() {
         return orderList;
     }
