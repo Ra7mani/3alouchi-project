@@ -19,6 +19,7 @@ export class SubcategoryServiceService {
       map(response => response.data) // Extract data array from response
     );
   }
+  
   getall(){
     return this.http.get(`${environment.url}/subcategory/getall`)
   }
